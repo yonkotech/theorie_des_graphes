@@ -6,36 +6,7 @@ import networkx as nx
 import matplotlib.pyplot as plt
 import math
 
-def afficher_graphe(matrice, oriente=False, couleur_sommets="black", couleur_arcs="gray", couleur_police="white"):
-    n = len(matrice)    
-    G = nx.DiGraph() if oriente else nx.Graph()
-    G.add_nodes_from(range(1, n+1))
-
-    for i in range(n):
-        for j in range(n):
-            if matrice[i][j]:
-                G.add_edge(i+1, j+1)
-
-    pos = nx.spring_layout(G)
-
-   # Association des labels avec les sommets
-    labels = {i+1: f"{sommets[i]}" for i in range(len(sommets))}
-
-    nx.draw(
-        G,
-        pos,
-        with_labels=True,
-        labels=labels,
-        node_color=couleur_sommets,
-        edge_color=couleur_arcs,
-        node_size=600,
-        arrows=oriente,
-        font_weight='bold',
-        font_color=couleur_police,
-        
-    )
-
-    plt.show()
+from graphique.dessin import afficher_graphe
 
 
 
@@ -104,8 +75,8 @@ for i in range(len(matrice_adjacence)):
 def get_i():
     min_val = math.inf
     min_index = -1
-    print("T:", T,"\tlambda:", lambda_)
-    
+    print("T:", T,"\tλ:", lambda_)
+
     for idx in T:
         if  lambda_[idx - 1] < min_val:
             min_val = lambda_[idx - 1]
@@ -114,8 +85,8 @@ def get_i():
 
 print("\t\tInitialisation")
 print("\t\t================\n")
-print(f"\tlambda = {lambda_}")
-print(f"\tpi = {pi}")
+print(f"\tλ = {lambda_}")
+print(f"\tπ = {pi}")
 print(f"\tT = {T}")
 print(f"\tV = {V}\n\n")
 
@@ -146,13 +117,13 @@ while T and iteration <= len(sommets):
         print(f"\t-------------")
         if matrice_adjacence[i][j-1] == 1:
             if(lambda_[j-1] > lambda_[i] + couts[i][j-1]):
-                print(f"\t\tlambda({j}) > lambda({i+1}) + couts({i+1}, {j}) donc on met à jour")
+                print(f"\t\tλ({j}) > λ({i+1}) + couts({i+1}, {j}) donc on met à jour")
                 lambda_[j-1] = lambda_[i] + couts[i][j-1]
                 pi[j-1] = i+1
-                print(f"\t\t\tlambda({j}) = {lambda_[j-1]}")
-                print(f"\t\t\tpi({j}) = {i+1}")
+                print(f"\t\t\tλ({j}) = {lambda_[j-1]}")
+                print(f"\t\t\tπ({j}) = {i+1}")
             else:
-                print(f"\t\tlambda({j}) <= lambda({i+1}) + couts({i+1}, {j}) donc on ne met pas à jour")
+                print(f"\t\tλ({j}) <= λ({i+1}) + couts({i+1}, {j}) donc on ne met pas à jour")
 
         else:
             print()
@@ -160,9 +131,9 @@ while T and iteration <= len(sommets):
     # print()   
     
 print("\n\nFin de l'algorithme")
-  
-print("lambda : ", lambda_)
-print("pi : ", pi)
+
+print("λ : ", lambda_)
+print("π : ",pi)
 
 
 # Matrice d'adjacence du chemin le plus court 
@@ -172,4 +143,4 @@ for i in range(len(sommets)):
         if pi[j] is not None and pi[j] == i + 1:
             matrice_adjacence_chemin_les_plus_court[i][j] = 1
 # Affichage du graphe
-# afficher_graphe(matrice_adjacence_chemin_les_plus_court, oriente=True)
+afficher_graphe(matrice_adjacence_chemin_les_plus_court, oriente=True)
